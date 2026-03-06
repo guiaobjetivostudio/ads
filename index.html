@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Viabilidade de Campanhas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+/* Importação de uma fonte bonita */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap' );
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f7f9;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+    width: 100%;
+    max-width: 900px;
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #34495e;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.grid-inputs, .grid-resultados {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.input-group input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+.resultado-item {
+    background-color: #ecf0f1;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.resultado-item span {
+    font-size: 14px;
+    color: #7f8c8d;
+}
+
+.resultado-item strong {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-top: 5px;
+}
+
+.resultado-item.lucro strong {
+    color: #27ae60; /* Verde para o lucro */
+}
+
+</style>
+<body>
+
+    <div class="container">
+        <h1>Calculadora de Viabilidade</h1>
+
+        <!-- Seção de Inputs -->
+        <div class="secao">
+            <h2>Parâmetros do Negócio e Funil</h2>
+            <div class="grid-inputs">
+                <!-- Coluna 1 -->
+                <div class="input-group">
+                    <label for="metaFaturamento">Meta de Faturamento (R$)</label>
+                    <input type="number" id="metaFaturamento" value="">
+                </div>
+                <div class="input-group">
+                    <label for="ticketMedio">Ticket Médio (R$)</label>
+                    <input type="number" id="ticketMedio" value="">
+                </div>
+                <div class="input-group">
+                    <label for="margemBrutaPerc">Margem Bruta (%)</label>
+                    <input type="number" id="margemBrutaPerc" value="">
+                </div>
+                 <div class="input-group">
+                    <label for="custosGestao">Custos de Gestão/Ferramentas (R$)</label>
+                    <input type="number" id="custosGestao" value="">
+                </div>
+
+                <!-- Coluna 2 -->
+                <div class="input-group">
+                    <label for="cpaHistorico">Custo por Lead (CPL Histórico)</label>
+                    <input type="number" id="cpaHistorico" value="">
+                </div>
+                <div class="input-group">
+                    <label for="taxaConversaoFinal">Conversão Final do Funil (%)</label>
+                    <input type="number" id="taxaConversaoFinal" value="">
+                </div>
+                 <div class="input-group">
+                    <label for="diasOperacao">Dias de Operação</label>
+                    <input type="number" id="diasOperacao" value="">
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Resultados -->
+        <div class="secao">
+            <h2>Diagnóstico Técnico e Resultados</h2>
+            <div class="grid-resultados">
+                <div class="resultado-item">
+                    <span>Quantas Vendas</span>
+                    <strong id="resQuantasVendas">0</strong>
+                </div>
+                <div class="resultado-item">
+                    <span>Leads Necessários</span>
+                    <strong id="resLeadsTotais">0</strong>
+                </div>
+                <div class="resultado-item">
+                    <span>CAC (Custo de Mídia por Venda)</span>
+                    <strong id="resCAC">R$ 0,00</strong>
+                </div>
+                <div class="resultado-item">
+                    <span>Orçamento Diário Recomendado</span>
+                    <strong id="resOrcamentoDiario">R$ 0,00</strong>
+                </div>
+                <div class="resultado-item">
+                    <span>Investimento em Mídia</span>
+                    <strong id="resInvestimentoMidia">R$ 0,00</strong>
+                </div>
+                <div class="resultado-item">
+                    <span>Custo Total de Marketing</span>
+                    <strong id="resCustoTotal">R$ 0,00</strong>
+                </div>
+                <div class="resultado-item">
+                    <span>ROAS (sobre mídia)</span>
+                    <strong id="resROAS">0x</strong>
+                </div>
+                 <div class="resultado-item">
+                    <span>ROI (sobre total)</span>
+                    <strong id="resROI">0%</strong>
+                </div>
+                <div class="resultado-item lucro">
+                    <span>Lucro Líquido Estimado</span>
+                    <strong id="resLucroLiquido">R$ 0,00</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+	// Espera o conteúdo da página carregar
+document.addEventListener('DOMContentLoaded', () => {
+    // Seleciona todos os campos de input
+    const inputs = document.querySelectorAll('input');
+
+    // Função principal que calcula tudo
+    function calcular() {
+        // 1. Pega os valores dos inputs
+        const metaFaturamento = parseFloat(document.getElementById('metaFaturamento').value) || 0;
+        const ticketMedio = parseFloat(document.getElementById('ticketMedio').value) || 0;
+        const margemBrutaPerc = parseFloat(document.getElementById('margemBrutaPerc').value) || 0;
+        const custosGestao = parseFloat(document.getElementById('custosGestao').value) || 0;
+        const cpaHistorico = parseFloat(document.getElementById('cpaHistorico').value) || 0;
+        const taxaConversaoFinal = parseFloat(document.getElementById('taxaConversaoFinal').value) || 0;
+        const diasOperacao = parseInt(document.getElementById('diasOperacao').value) || 30;
+
+        // 2. Realiza os cálculos em sequência (a mesma lógica da planilha)
+        const quantasVendas = ticketMedio > 0 ? Math.ceil(metaFaturamento / ticketMedio) : 0;
+        const margemBrutaRS = ticketMedio * (margemBrutaPerc / 100);
+        
+        const leadsTotais = taxaConversaoFinal > 0 ? Math.ceil(quantasVendas / (taxaConversaoFinal / 100)) : 0;
+        const leadsPorDia = diasOperacao > 0 ? (leadsTotais / diasOperacao) : 0;
+
+        const leadsPorVenda = taxaConversaoFinal > 0 ? 1 / (taxaConversaoFinal / 100) : 0;
+        const cac = leadsPorVenda * cpaHistorico;
+
+        const orcamentoDiario = leadsPorDia * cpaHistorico;
+        const investimentoMidia = orcamentoDiario * diasOperacao;
+        const custoTotal = investimentoMidia + custosGestao;
+
+        const margemBrutaTotal = margemBrutaRS * quantasVendas;
+        const lucroLiquido = margemBrutaTotal - custoTotal;
+
+        const roas = investimentoMidia > 0 ? (metaFaturamento / investimentoMidia) : 0;
+        const roi = custoTotal > 0 ? (lucroLiquido / custoTotal) * 100 : 0;
+
+        // 3. Atualiza os campos de resultado na tela
+        document.getElementById('resQuantasVendas').textContent = quantasVendas.toFixed(0);
+        document.getElementById('resLeadsTotais').textContent = leadsTotais.toFixed(0);
+        document.getElementById('resCAC').textContent = `R$ ${cac.toFixed(2)}`;
+        document.getElementById('resOrcamentoDiario').textContent = `R$ ${orcamentoDiario.toFixed(2)}`;
+        document.getElementById('resInvestimentoMidia').textContent = `R$ ${investimentoMidia.toFixed(2)}`;
+        document.getElementById('resCustoTotal').textContent = `R$ ${custoTotal.toFixed(2)}`;
+        document.getElementById('resROAS').textContent = `${roas.toFixed(2)}x`;
+        document.getElementById('resROI').textContent = `${roi.toFixed(2)}%`;
+        document.getElementById('resLucroLiquido').textContent = `R$ ${lucroLiquido.toFixed(2)}`;
+    }
+
+    // Adiciona um "ouvinte" para cada input. Qualquer alteração chama a função calcular()
+    inputs.forEach(input => {
+        input.addEventListener('input', calcular);
+    });
+
+    // Roda a função uma vez no início para calcular com os valores padrão
+    calcular();
+});
+
+    </script>
+</body>
+</html>
